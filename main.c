@@ -20,27 +20,11 @@ typedef struct {
   size_t capacity;
 } TokenArray;
 
-// move implementation to eof
-void push_back(TokenArray *arr, struct Token element) {
-  if (arr->size >= arr->capacity) {
-    arr->capacity *= 2;
-    arr->data = realloc(arr->data, arr->capacity * sizeof(struct Token));
-    if (arr->data == NULL) {
-      printf("Reallocation has failed\n");
-      exit(1);
-    }
-  }
-  arr->data[arr->size] = element;
-  arr->size++;
-}
+void push_back(TokenArray *arr, struct Token element);
 
-// move implementation to eof
-void freeTokenArray(TokenArray *arr) { free(arr->data); }
+void freeTokenArray(TokenArray *arr);
 
-// move implementation to eof
-const char *getTokenElement(TokenArray *arr, int index) {
-  return arr->data[index].value;
-}
+const char *getTokenElement(TokenArray *arr, int index);
 
 double Parse(TokenArray *arr);
 
@@ -249,4 +233,23 @@ double calculate(double left_op, const char *operator, double right_op) {
     printf("%s\n", "Wrong operation, can only perform: *, +, -, /");
     exit(1);
   }
+}
+
+void push_back(TokenArray *arr, struct Token element) {
+  if (arr->size >= arr->capacity) {
+    arr->capacity *= 2;
+    arr->data = realloc(arr->data, arr->capacity * sizeof(struct Token));
+    if (arr->data == NULL) {
+      printf("Reallocation has failed\n");
+      exit(1);
+    }
+  }
+  arr->data[arr->size] = element;
+  arr->size++;
+}
+
+void freeTokenArray(TokenArray *arr) { free(arr->data); }
+
+const char *getTokenElement(TokenArray *arr, int index) {
+  return arr->data[index].value;
 }
